@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+<title>Happy Birthday, Alya!</title>
+<meta name="description" content="A special birthday surprise for Alya from Paehhh" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="A Little Surprise for You ✨" />
+<meta property="og:description" content="A special birthday message just for you." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div class="ambient-balloons" id="ambient-balloons"></div>
+
+<audio id="bgm" loop preload="auto">
+  <source src="hbd.mp3" type="audio/mpeg">
+</audio>
+<button id="mute-btn" class="icon-btn" title="Mute/unmute music">🔊</button>
+
+<div class="progress-dots" id="progress-dots"></div>
+
+<main id="app">
+
+  <!-- SCENE 0 — COVER -->
+  <section class="scene active" data-scene="cover">
+    <div class="scene-inner">
+      <p class="eyebrow">a little something made just for</p>
+      <h1 class="cover-title">ALYA</h1>
+      <p class="cover-sub">tap to open your birthday surprise ✨</p>
+      <button class="btn-primary" data-next>Open My Gift 🎁</button>
+    </div>
+  </section>
+
+  <!-- SCENE 1 — LIGHTS -->
+  <section class="scene" data-scene="lights">
+    <div class="scene-inner">
+      <div class="lights-string" id="lights-string"></div>
+      <h2>Let's set the mood first</h2>
+      <p class="hint">every good celebration starts with a little sparkle</p>
+      <button class="btn-primary" id="btn-lights">Turn On The Lights 💡</button>
+    </div>
+  </section>
+
+  <!-- SCENE 2 — 3D BALLOON LETTERS -->
+  <section class="scene" data-scene="letters">
+    <div class="scene-inner">
+      <p class="hint">HAPPY BIRTHDAY TO THE MOST AMAZING PERSON IN THE WORLD ✨</p>
+      <div class="letters-stage" id="letters-stage">
+        <div class="letter-3d" style="--c1:#E8879E;--c2:#E3B27A;">A</div>
+        <div class="letter-3d" style="--c1:#D9AAC0;--c2:#C98CA0;">L</div>
+        <div class="letter-3d" style="--c1:#E3B27A;--c2:#F4CFDA;">Y</div>
+        <div class="letter-3d" style="--c1:#C98CA0;--c2:#E8879E;">A</div>
+      </div>
+      <button class="btn-primary" data-next>Next 🎈</button>
+    </div>
+  </section>
+
+  <!-- SCENE 3 — 3D CAKE -->
+  <section class="scene" data-scene="cake">
+    <div class="scene-inner">
+      <h2>Make a wish, Alya</h2>
+      <p class="hint" id="cake-hint">tap each candle to light it 🕯️</p>
+      <div class="cake-stage">
+        <div class="cake-3d" id="cake-3d">
+          <div class="cake-candles" id="cake-candles"></div>
+          <div class="cake-tier tier-top">
+            <div class="tier-face front"></div>
+            <div class="tier-face back"></div>
+            <div class="tier-face left"></div>
+            <div class="tier-face right"></div>
+            <div class="tier-face topcap"></div>
+          </div>
+          <div class="cake-tier tier-bottom">
+            <div class="tier-face front"></div>
+            <div class="tier-face back"></div>
+            <div class="tier-face left"></div>
+            <div class="tier-face right"></div>
+            <div class="tier-face topcap"></div>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+      </div>
+      <button class="btn-primary" id="btn-cake-next" disabled>Wish Made ✅</button>
+    </div>
+  </section>
+
+  <!-- SCENE 4 — GALLERY -->
+  <section class="scene" data-scene="gallery">
+    <div class="scene-inner">
+      <h2>A few of your favorite moments</h2>
+      <p class="hint">tap a card to flip it</p>
+      <div class="gallery-3d" id="gallery-3d"></div>
+      <button class="btn-primary" data-next>Let's Play a Game 🎮</button>
+    </div>
+  </section>
+
+  <!-- SCENE 5 — MEMORY GAME -->
+  <section class="scene" data-scene="game">
+    <div class="scene-inner">
+      <h2>Memory Match</h2>
+      <p class="hint">find every matching pair of youu 💕</p>
+      <div class="game-stats"><span id="moves-count">Moves: 0</span></div>
+      <div class="memory-grid" id="memory-grid"></div>
+      <button class="btn-primary" id="btn-game-next" style="display:none;">Continue ➜</button>
+    </div>
+  </section>
+
+  <!-- SCENE 6 — MESSAGE -->
+  <section class="scene" data-scene="message">
+    <div class="floating-photos" id="floating-photos"></div>
+    <div class="scene-inner message-inner">
+      <div class="message-box">
+        <p id="message-line" class="message-line"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 7 — FINALE -->
+  <section class="scene" data-scene="finale">
+    <div class="scene-inner">
+      <h1 class="finale-title">Happy Birthday,<br><span>Alya!</span> 🎉</h1>
+      <div class="finale-collage" id="finale-collage"></div>
+      <p class="finale-note">wishing you all the love, laughter, and light this new year brings 💛</p>
+      <button class="btn-primary" id="btn-replay">Watch Again ↻</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
