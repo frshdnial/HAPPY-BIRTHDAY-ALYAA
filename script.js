@@ -42,7 +42,7 @@ const MESSAGE_LINES = [
   'and your story continues to bloom,',
   'never worry for a second...',
   'because I will always be right here,',
-  'cheering you on and holding your hand.',
+  'cheering you on.',
   'This year is going to be so wonderfully kind to you.',
   'Trust me...',
   "you will find so much love and magic",
